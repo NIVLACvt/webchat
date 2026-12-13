@@ -8,7 +8,7 @@
         text-align: center;
         background-color: #00ffc0;
         font-weight: bold;
-        color: #00ffc0;
+        color: #000000;
       }
     </style>
   <body>
@@ -45,8 +45,8 @@
       const data = await response.json();
 
       received = data.message;           // <- the backend's reply
-      alert("sent:", send);
-      alert("received:", received);
+      alert("sent:" + send);
+      alert("received:" + received);
 
       return received;
 
