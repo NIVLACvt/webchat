@@ -1,1 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>webchat boared</title>
+  </head>
+    <style>
+    </style>
+  <body>
+ <script>
+  /* ==========================================================
+     EDIT THIS: replace with your deployed backend's HTTPS URL.
+     It MUST start with https:// because your GitHub page is HTTPS.
+     ========================================================== */
+  const BACKEND_URL = "https://192.168.50.139/";
 
+  // The message we are sending TO the backend.
+  let send = "";
+
+  // The message we get BACK from the backend.
+  let received = "";
+
+  /* ----------------------------------------------------------
+     Sends `send` to the backend and stores the reply in `received`.
+     Call it like:  sendMessage("hello")
+     ---------------------------------------------------------- */
+  async function sendMessage(text) {
+    send = text;
+
+    try {
+      const response = await fetch(BACKEND_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: send })
+      });
+
+      const data = await response.json();
+
+      received = data.message;           // <- the backend's reply
+      alert("sent:", send);
+      alert("received:", received);
+
+      return received;
+
+    } catch (err) {
+      console.error("sendMessage failed:", err);
+      received = "";
+      return null;
+    }
+  }
+
+  /* ----------------------------------------------------------
+     Runs automatically when the page loads — no button needed.
+     Edit the string below to change what gets sent on load.
+     ---------------------------------------------------------- */
+  window.addEventListener("load", () => {
+    sendMessage("hello from the webpage");
+  });
+</script>
+  </body>
+</html>
